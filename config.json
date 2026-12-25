@@ -1,0 +1,18 @@
+{
+  "name": "Dang Truong Duy",
+  "role": "Full-Stack Developer · Software Tester",
+  "location": "Viet Nam",
+  "email": "duy442212@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/duy-%C4%91%E1%BA%B7ng-3b4238388/",
+  "log": [
+    ["HEAD -> main", "test: theo đuổi vị trí Software Tester"],
+    ["capstone", "feat: hệ thống phê duyệt yêu cầu đa cấp"],
+    ["project", "feat: BTC BigData Platform"],
+    ["project", "docs: DHDedu, quản lý giáo dục K-12"]
+  ],
+  "projects": [
+    {"title": "approval-workflow", "desc": ["Hệ thống tự động hóa quy trình xử lý", "yêu cầu nội bộ đa cấp (đồ án nhóm)."], "tags": ["Django", "React", "Flutter"], "url": "https://github.com/PhanQuangHuy2310/DATN"},
+    {"title": "btc-bigdata-platform", "desc": ["Phân tích dữ liệu thị trường Bitcoin:", "biểu đồ, chênh lệch P2P, trợ lý AI."], "tags": ["FastAPI", "BigQuery", "Spring Boot"], "url": "https://bitcoinadvisor.vercel.app/"},
+    {"title": "dhdedu", "desc": ["Hệ thống web quản lý giáo dục K-12", "cho Admin, giáo viên, học sinh."], "tags": ["React", "Spring Boot", "PostgreSQL"], "url": "https://github.com/PhanQuangHuy2310/ttcn"}
+  ]
+}
