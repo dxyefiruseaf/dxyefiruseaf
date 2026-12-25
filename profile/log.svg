@@ -1,1 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="850" height="174" viewBox="0 0 850 174" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace"><rect x=".5" y=".5" width="849" height="173" rx="8" fill="#fdf1ea" stroke="#f0cfc4"/><text x="20" y="30" font-size="14" fill="#2b1512" font-weight="700">$ git log --graph</text><line x1="28" y1="55" x2="28" y2="139" stroke="#d7141c" stroke-width="2"/><rect x="23" y="50" width="10" height="10" rx="2" fill="#d7141c"/><text x="48" y="60" font-size="13" fill="#d7141c" >(HEAD -&gt; main)</text><text x="190" y="60" font-size="13" fill="#2b1512" >test: theo đuổi vị trí Software Tester</text><rect x="23" y="78" width="10" height="10" rx="2" fill="#d7141c"/><text x="48" y="88" font-size="13" fill="#d7141c" >(capstone)</text><text x="190" y="88" font-size="13" fill="#2b1512" >feat: hệ thống phê duyệt yêu cầu đa cấp</text><rect x="23" y="106" width="10" height="10" rx="2" fill="#d7141c"/><text x="48" y="116" font-size="13" fill="#d7141c" >(project)</text><text x="190" y="116" font-size="13" fill="#2b1512" >feat: BTC BigData Platform</text><rect x="23" y="134" width="10" height="10" rx="2" fill="#d7141c"/><text x="48" y="144" font-size="13" fill="#d7141c" >(project)</text><text x="190" y="144" font-size="13" fill="#2b1512" >docs: DHDedu, quản lý giáo dục K-12</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="174" viewBox="0 0 850 174" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace"><defs></defs><style><![CDATA[
+  .card-bg { transition: stroke .25s ease, stroke-width .25s ease; }
+  svg:hover .card-bg { stroke: #d7141c; stroke-width: 1.5; }
+  .cursor { animation: blink 1.1s steps(1, end) infinite; }
+  @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+      .git-line { animation: dashFlow 3s linear infinite; }
+      .log-row {
+        transition: transform .22s ease;
+        cursor: pointer;
+      }
+      .row-bg { transition: fill .22s ease; }
+      .commit-dot {
+        transform-box: fill-box; transform-origin: center;
+        animation: nodePulse 3.2s ease-in-out infinite;
+        transition: transform .22s ease, fill .22s ease;
+      }
+      .ref-txt, .msg-txt { transition: transform .22s ease, fill .22s ease; }
+      .log-row:hover .row-bg { fill: #f8e0d8; }
+      .log-row:hover .commit-dot { transform: scale(1.35) rotate(45deg); fill: #7d0a10; }
+      .log-row:hover .ref-txt { transform: translateX(5px); font-weight: 700; }
+      .log-row:hover .msg-txt { transform: translateX(7px); fill: #d7141c; }
+      @keyframes dashFlow {
+        from { stroke-dashoffset: 20; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes nodePulse {
+        0%, 70%, 100% { transform: scale(1); }
+        20% { transform: scale(1.22); }
+      }
+    ]]></style><rect class="card-bg" x=".5" y=".5" width="849" height="173" rx="8" fill="#fdf1ea" stroke="#f0cfc4"/><g class="card-title"><text x="20" y="30" font-size="14" fill="#2b1512" font-weight="700">$ git log --graph</text><rect class="cursor" x="166.8" y="18" width="7" height="14" rx="1" fill="#d7141c"/></g><line x1="28" y1="55" x2="28" y2="139" stroke="#f0cfc4" stroke-width="2.5"/><line class="git-line" x1="28" y1="55" x2="28" y2="139" stroke="#d7141c" stroke-width="2" stroke-dasharray="6 4"/><circle class="git-pulse" cx="28" cy="55" r="3.5" fill="#d7141c"><animate attributeName="cy" values="55;139;55" dur="4.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.45;1" dur="4.2s" repeatCount="indefinite"/></circle><g class="log-row" style="animation-delay:0.00s"><rect class="row-bg" x="16" y="43" width="818" height="24" rx="5" fill="transparent"/><rect class="commit-dot" x="23" y="50" width="10" height="10" rx="2" fill="#d7141c" style="animation-delay:0.00s"/><text x="48" y="60" font-size="13" fill="#d7141c" class="ref-txt">(HEAD -&gt; main)</text><text x="190" y="60" font-size="13" fill="#2b1512" class="msg-txt">test: theo đuổi vị trí Software Tester</text></g><g class="log-row" style="animation-delay:0.45s"><rect class="row-bg" x="16" y="71" width="818" height="24" rx="5" fill="transparent"/><rect class="commit-dot" x="23" y="78" width="10" height="10" rx="2" fill="#d7141c" style="animation-delay:0.45s"/><text x="48" y="88" font-size="13" fill="#d7141c" class="ref-txt">(capstone)</text><text x="190" y="88" font-size="13" fill="#2b1512" class="msg-txt">feat: hệ thống phê duyệt yêu cầu đa cấp</text></g><g class="log-row" style="animation-delay:0.90s"><rect class="row-bg" x="16" y="99" width="818" height="24" rx="5" fill="transparent"/><rect class="commit-dot" x="23" y="106" width="10" height="10" rx="2" fill="#d7141c" style="animation-delay:0.90s"/><text x="48" y="116" font-size="13" fill="#d7141c" class="ref-txt">(project)</text><text x="190" y="116" font-size="13" fill="#2b1512" class="msg-txt">feat: BTC BigData Platform</text></g><g class="log-row" style="animation-delay:1.35s"><rect class="row-bg" x="16" y="127" width="818" height="24" rx="5" fill="transparent"/><rect class="commit-dot" x="23" y="134" width="10" height="10" rx="2" fill="#d7141c" style="animation-delay:1.35s"/><text x="48" y="144" font-size="13" fill="#d7141c" class="ref-txt">(project)</text><text x="190" y="144" font-size="13" fill="#2b1512" class="msg-txt">docs: DHDedu, quản lý giáo dục K-12</text></g></svg>

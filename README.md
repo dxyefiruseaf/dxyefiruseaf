@@ -9,6 +9,7 @@
 <a href="https://github.com/PhanQuangHuy2310/DATN"><img src="profile/project1.svg" width="49%" alt="approval-workflow" /></a>
 <a href="https://bitcoinadvisor.vercel.app/"><img src="profile/project2.svg" width="49%" alt="btc-bigdata-platform" /></a>
 <a href="https://github.com/PhanQuangHuy2310/ttcn"><img src="profile/project3.svg" width="49%" alt="dhdedu" /></a>
+<img src="profile/game.svg" width="100%" alt="Mario Auto-Runner Mini Game" />
 
 <a href="https://github.com/dxyefiruseaf"><b>GitHub</b></a> · <a href="https://www.linkedin.com/in/duy-%C4%91%E1%BA%B7ng-3b4238388/"><b>LinkedIn</b></a> · <a href="mailto:duy442212@gmail.com"><b>Email</b></a>
 
