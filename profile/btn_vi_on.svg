@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="32" viewBox="0 0 152 32" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace"><style><![CDATA[
+          .pill { transition: transform .2s ease, fill .2s ease; }
+          svg:hover .pill { stroke: #d7141c; stroke-width: 1.6; }
+          .glow { animation: pillPulse 2.4s ease-in-out infinite; }
+          @keyframes pillPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
+        ]]></style><rect class="pill glow" x="1" y="1" width="150" height="30" rx="15" fill="#d7141c" stroke="#d7141c" stroke-width="1.2"/><text x="76" y="20" font-size="12" fill="#fdf1ea" text-anchor="middle" font-weight="700">VN  Tiếng Việt ●</text></svg>

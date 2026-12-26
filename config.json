@@ -1,18 +1,250 @@
 {
+  "username": "dxyefiruseaf",
   "name": "Dang Truong Duy",
-  "role": "Full-Stack Developer · Software Tester",
-  "location": "Viet Nam",
+  "display_name": "Đặng Trường Duy",
+  "phone": "0869058346",
   "email": "duy442212@gmail.com",
   "linkedin": "https://www.linkedin.com/in/duy-%C4%91%E1%BA%B7ng-3b4238388/",
-  "log": [
-    ["HEAD -> main", "test: theo đuổi vị trí Software Tester"],
-    ["capstone", "feat: hệ thống phê duyệt yêu cầu đa cấp"],
-    ["project", "feat: BTC BigData Platform"],
-    ["project", "docs: DHDedu, quản lý giáo dục K-12"]
-  ],
-  "projects": [
-    {"title": "approval-workflow", "desc": ["Hệ thống tự động hóa quy trình xử lý", "yêu cầu nội bộ đa cấp (đồ án nhóm)."], "tags": ["Django", "React", "Flutter"], "url": "https://github.com/PhanQuangHuy2310/DATN"},
-    {"title": "btc-bigdata-platform", "desc": ["Phân tích dữ liệu thị trường Bitcoin:", "biểu đồ, chênh lệch P2P, trợ lý AI."], "tags": ["FastAPI", "BigQuery", "Spring Boot"], "url": "https://bitcoinadvisor.vercel.app/"},
-    {"title": "dhdedu", "desc": ["Hệ thống web quản lý giáo dục K-12", "cho Admin, giáo viên, học sinh."], "tags": ["React", "Spring Boot", "PostgreSQL"], "url": "https://github.com/PhanQuangHuy2310/ttcn"}
-  ]
+  "vi": {
+    "role": "Full-Stack Developer · Software Tester (QA)",
+    "location": "Xã Đàn, Đống Đa, Hà Nội",
+    "status": "Sẵn sàng cho vị trí Dev & Tester",
+    "summary_title": "cat about_me.cv",
+    "summary_lines": [
+      "Qua các dự án thực tế tại FPT Software và thời gian On-Job Training tại IVS,",
+      "kết hợp nền tảng phát triển Full-Stack cùng kiểm thử phần mềm (Manual / Automation / AI),",
+      "tôi mong muốn xây dựng và đảm bảo chất lượng cho những sản phẩm phần mềm đáng tin cậy."
+    ],
+    "summary_badges": ["FPT Software", "IVS OJT", "GPA 3.7 / 4.0", "TOEIC 760 / 300"],
+    "exp_title": "git log --experience",
+    "experience": [
+      {
+        "period": "09/2026 – 12/2026",
+        "company": "FPT SOFTWARE",
+        "role": "Tester / Thực tập sinh Tester",
+        "bullets": [
+          "Phân tích yêu cầu, thực thi kiểm thử mobile và website KAKAOPAGE",
+          "Viết và thực thi test case trên hệ thống AI nội bộ công ty",
+          "Ghi nhận, theo dõi testcase lỗi trên môi trường production",
+          "Phối hợp với Developer, BA để xác minh và đóng lỗi"
+        ]
+      },
+      {
+        "period": "OJT 2026",
+        "company": "IVS",
+        "role": "On-Job Training · Quy trình kiểm thử & phát triển phần mềm",
+        "bullets": [
+          "Thực hành quy trình phát triển dự án thực tế, quản lý lỗi và đảm bảo chất lượng"
+        ]
+      }
+    ],
+    "skills_title": "./skills --dev --qa",
+    "qa_heading": "Kỹ năng Kiểm thử & Phát triển (QA + Dev)",
+    "qa_skills": [
+      "Manual Testing · Functional, UI & Regression",
+      "Viết Test Case, Bug Report & Test AI nội bộ",
+      "Full-Stack Web/Mobile: React, Django, FastAPI, Spring Boot",
+      "Cơ sở dữ liệu & BigData: SQL, PostgreSQL, BigQuery, Redis",
+      "DevOps & AI Tools: Docker, K8s, Git, ChatGPT, Claude, Gemini",
+      "Tiếng Anh: B1 · TOEIC LR 760 · SW 300 (IIG, 2026)"
+    ],
+    "tools_heading": "Công cụ & Mức độ thành thạo",
+    "tools": [
+      ["Jira (Bug Tracking)", 4],
+      ["Postman (API Test)", 4],
+      ["Selenium (Automation)", 3],
+      ["Git / GitHub", 4],
+      ["Full-Stack Dev", 4],
+      ["AI Testing & Prompt", 4]
+    ],
+    "ach_title": "cat education_awards_certs.cv",
+    "edu_label": "HỌC VẤN",
+    "edu_period": "2023 – 2027",
+    "edu_school": "Học viện Ngân Hàng",
+    "edu_detail": "Chuyên ngành Công nghệ thông tin · GPA 3.7 / 4.0",
+    "award_label": "THÀNH TÍCH & NGHIÊN CỨU KHOA HỌC",
+    "award_period": "2025 – 2026",
+    "award_title": "Giải Nhì cấp Học viện — Nghiên cứu Khoa học",
+    "award_topic": "Đề tài: Xây dựng mô hình phát hiện ảnh Deepfake bằng EfficientNet & học chuyển giao",
+    "award_role": "Vai trò: Thu thập dữ liệu huấn luyện, kiểm thử & đo độ chính xác, kiểm thử nhận diện khuôn mặt",
+    "cert_label": "CHỨNG CHỈ",
+    "cert_title": "TOEIC LR 760 · SW 300 (IIG, 2026)",
+    "cert_detail": "Tiếng Anh B1 · Đọc hiểu tài liệu kỹ thuật & giao tiếp dự án",
+    "projects": [
+      {
+        "title": "KAKAO ENTERTAINMENT",
+        "meta": "09/2026 – 12/2026 · Tester (Nhóm 10)",
+        "desc": [
+          "Kiểm thử ứng dụng đọc truyện số KAKAOPAGE & trang quản trị;",
+          "kiểm thử chức năng, giao diện (UI), hồi quy và luồng hoạt động."
+        ],
+        "tags": ["Manual QA", "Mobile & Web", "Jira", "Regression"],
+        "url": ""
+      },
+      {
+        "title": "KAKAO INTERNAL AI",
+        "meta": "11/2026 – 12/2026 · Tester (Nhóm 2)",
+        "desc": [
+          "Kiểm thử hệ thống AI nội bộ giúp team tăng năng suất production;",
+          "phân tích yêu cầu, đánh giá độ tin cậy và độ chính xác của AI."
+        ],
+        "tags": ["AI Testing", "Test Case", "QA Eval"],
+        "url": ""
+      },
+      {
+        "title": "approval-workflow",
+        "meta": "Full-Stack Dev · Đồ án nhóm",
+        "desc": [
+          "Hệ thống tự động hóa quy trình xử lý",
+          "và phê duyệt yêu cầu nội bộ đa cấp."
+        ],
+        "tags": ["Django", "React", "Flutter"],
+        "url": "https://github.com/PhanQuangHuy2310/DATN"
+      },
+      {
+        "title": "btc-bigdata-platform",
+        "meta": "Full-Stack Dev · BigData & AI",
+        "desc": [
+          "Phân tích dữ liệu thị trường Bitcoin:",
+          "biểu đồ, chênh lệch P2P, trợ lý AI."
+        ],
+        "tags": ["FastAPI", "BigQuery", "Spring Boot"],
+        "url": "https://bitcoinadvisor.vercel.app/"
+      },
+      {
+        "title": "dhdedu",
+        "meta": "Full-Stack Dev · EdTech",
+        "desc": [
+          "Hệ thống web quản lý giáo dục K-12",
+          "cho Admin, giáo viên và học sinh."
+        ],
+        "tags": ["React", "Spring Boot", "PostgreSQL"],
+        "url": "https://github.com/PhanQuangHuy2310/ttcn"
+      }
+    ],
+    "stats_labels": ["commits", "PRs", "issues", "stars", "repos"],
+    "act_labels": ["tổng đóng góp", "chuỗi hiện tại (ngày)", "chuỗi dài nhất (ngày)"],
+    "lang_empty": "chờ dữ liệu"
+  },
+  "en": {
+    "role": "Full-Stack Developer · Software Tester (QA)",
+    "location": "Xa Dan, Dong Da, Hanoi, Vietnam",
+    "status": "Open to Full-Stack Dev & QA Roles",
+    "summary_title": "cat about_me.cv",
+    "summary_lines": [
+      "Through real-world projects at FPT Software and On-Job Training at IVS,",
+      "combining Full-Stack Development with Software Testing (Manual / Automation / AI),",
+      "I strive to build and assure reliable, high-quality software products."
+    ],
+    "summary_badges": ["FPT Software", "IVS OJT", "GPA 3.7 / 4.0", "TOEIC 760 / 300"],
+    "exp_title": "git log --experience",
+    "experience": [
+      {
+        "period": "09/2026 – 12/2026",
+        "company": "FPT SOFTWARE",
+        "role": "Software Tester / QA Intern",
+        "bullets": [
+          "Analyzed requirements and executed mobile & web testing for KAKAOPAGE",
+          "Authored and executed test cases for the company's internal AI system",
+          "Logged, tracked, and verified production defects & regression cases",
+          "Collaborated with Developers and BAs to verify fixes and close bugs"
+        ]
+      },
+      {
+        "period": "OJT 2026",
+        "company": "IVS",
+        "role": "On-Job Training · QA & Software Delivery Workflow",
+        "bullets": [
+          "Practiced real-world SDLC, defect lifecycle management, and quality assurance"
+        ]
+      }
+    ],
+    "skills_title": "./skills --dev --qa",
+    "qa_heading": "Unified Skills (Software Testing + Full-Stack Dev)",
+    "qa_skills": [
+      "Manual Testing · Functional, UI & Regression Testing",
+      "Test Case Design, Bug Reporting & Internal AI Testing",
+      "Full-Stack Web/Mobile: React, Django, FastAPI, Spring Boot",
+      "Databases & BigData: SQL, PostgreSQL, BigQuery, Redis",
+      "DevOps & AI Tools: Docker, K8s, Git, ChatGPT, Claude, Gemini",
+      "English: B1 · TOEIC LR 760 · SW 300 (IIG, 2026)"
+    ],
+    "tools_heading": "Core Tools & Proficiency",
+    "tools": [
+      ["Jira (Bug Tracking)", 4],
+      ["Postman (API Test)", 4],
+      ["Selenium (Automation)", 3],
+      ["Git / GitHub", 4],
+      ["Full-Stack Dev", 4],
+      ["AI Testing & Prompt", 4]
+    ],
+    "ach_title": "cat education_awards_certs.cv",
+    "edu_label": "EDUCATION",
+    "edu_period": "2023 – 2027",
+    "edu_school": "Banking Academy of Vietnam",
+    "edu_detail": "Major in Information Technology · GPA 3.7 / 4.0",
+    "award_label": "AWARDS & SCIENTIFIC RESEARCH",
+    "award_period": "2025 – 2026",
+    "award_title": "Second Prize — Academy-Level Scientific Research",
+    "award_topic": "Topic: Deepfake Image Detection Model using EfficientNet & Transfer Learning",
+    "award_role": "Role: Training dataset collection, accuracy evaluation & facial recognition testing",
+    "cert_label": "CERTIFICATES",
+    "cert_title": "TOEIC LR 760 · SW 300 (IIG, 2026)",
+    "cert_detail": "English B1 · Technical documentation & cross-team communication",
+    "projects": [
+      {
+        "title": "KAKAO ENTERTAINMENT",
+        "meta": "09/2026 – 12/2026 · QA Tester (Team of 10)",
+        "desc": [
+          "Tested digital comic platform KAKAOPAGE & admin configuration;",
+          "executed functional, UI, regression, and end-to-end flow testing."
+        ],
+        "tags": ["Manual QA", "Mobile & Web", "Jira", "Regression"],
+        "url": ""
+      },
+      {
+        "title": "KAKAO INTERNAL AI",
+        "meta": "11/2026 – 12/2026 · QA Tester (Team of 2)",
+        "desc": [
+          "Tested internal AI assistant to boost team production efficiency;",
+          "analyzed requirements and evaluated AI reliability & accuracy."
+        ],
+        "tags": ["AI Testing", "Test Case", "QA Eval"],
+        "url": ""
+      },
+      {
+        "title": "approval-workflow",
+        "meta": "Full-Stack Dev · Capstone Team",
+        "desc": [
+          "Automated multi-level internal request",
+          "processing and approval workflow system."
+        ],
+        "tags": ["Django", "React", "Flutter"],
+        "url": "https://github.com/PhanQuangHuy2310/DATN"
+      },
+      {
+        "title": "btc-bigdata-platform",
+        "meta": "Full-Stack Dev · BigData & AI",
+        "desc": [
+          "Bitcoin market analytics platform:",
+          "live charts, P2P spreads, and AI advisor."
+        ],
+        "tags": ["FastAPI", "BigQuery", "Spring Boot"],
+        "url": "https://bitcoinadvisor.vercel.app/"
+      },
+      {
+        "title": "dhdedu",
+        "meta": "Full-Stack Dev · EdTech",
+        "desc": [
+          "K-12 education management web system",
+          "for Admins, teachers, and students."
+        ],
+        "tags": ["React", "Spring Boot", "PostgreSQL"],
+        "url": "https://github.com/PhanQuangHuy2310/ttcn"
+      }
+    ],
+    "stats_labels": ["commits", "PRs", "issues", "stars", "repos"],
+    "act_labels": ["total contributions", "current streak (days)", "longest streak (days)"],
+    "lang_empty": "waiting for data"
+  }
 }
