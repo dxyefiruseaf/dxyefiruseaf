@@ -1,31 +1,10 @@
 <div align="center">
 
-<details>
-<summary><b>🌐 Switch to English CV (Click to view English version / Bấm để xem bản Tiếng Anh)</b></summary>
-<br/>
-<p align="center"><picture><img src="profile/en/header.svg" width="100%" alt="Đặng Trường Duy" /></picture></p>
-<p align="center"><picture><img src="profile/en/summary.svg" width="100%" alt="CV Summary" /></picture></p>
-<p align="center"><picture><img src="profile/en/experience.svg" width="100%" alt="Work Experience" /></picture></p>
-<p align="center"><picture><img src="profile/en/skills.svg" width="100%" alt="Unified Dev &amp; QA Skills" /></picture></p>
-<p align="center"><picture><img src="profile/stack.svg" width="100%" alt="Tech Stack: React, Tailwind, Flutter, Python, Django, FastAPI, Spring Boot, PostgreSQL, Supabase, Redis, BigQuery, Elasticsearch, Docker, Kubernetes, Vercel, Gemini" /></picture></p>
-<p align="center"><picture><img src="profile/en/achievements.svg" width="100%" alt="Education, Awards &amp; Certificates" /></picture></p>
 <p align="center">
-  <picture><img src="profile/en/project1.svg" width="49%" alt="KAKAO ENTERTAINMENT" /></picture>
-  <picture><img src="profile/en/project2.svg" width="49%" alt="KAKAO INTERNAL AI" /></picture>
+  <picture><img src="profile/btn_vi_on.svg" height="32" alt="Tiếng Việt" /></picture>
+  &nbsp;
+  <a href="README.en.md"><picture><img src="profile/btn_en_off.svg" height="32" alt="English" /></picture></a>
 </p>
-<p align="center">
-  <a href="https://github.com/PhanQuangHuy2310/DATN"><picture><img src="profile/en/project3.svg" width="49%" alt="approval-workflow" /></picture></a>
-  <a href="https://bitcoinadvisor.vercel.app/"><picture><img src="profile/en/project4.svg" width="49%" alt="btc-bigdata-platform" /></picture></a>
-</p>
-<p align="center"><a href="https://github.com/PhanQuangHuy2310/ttcn"><picture><img src="profile/en/project5.svg" width="49%" alt="dhdedu" /></picture></a></p>
-<p align="center">
-  <picture><img src="profile/en/stats.svg" width="49%" alt="GitHub Stats" /></picture>
-  <picture><img src="profile/en/languages.svg" width="49%" alt="Top Languages" /></picture>
-</p>
-<p align="center"><picture><img src="profile/en/activity.svg" width="100%" alt="Commit Activity" /></picture></p>
-<p align="center"><picture><img src="profile/game.svg" width="100%" alt="Mario Auto-Runner Mini Game" /></picture></p>
-<hr/>
-</details>
 
 <p align="center"><picture><img src="profile/header.svg" width="100%" alt="Đặng Trường Duy" /></picture></p>
 <p align="center"><picture><img src="profile/summary.svg" width="100%" alt="CV Summary" /></picture></p>

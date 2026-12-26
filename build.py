@@ -980,16 +980,18 @@ def write_readmes():
         ] if url
     )
 
-    # Main README.md: Vietnamese default + in-page collapsible English CV at top (stays on profile, never navigates to repo source!)
+    # README.md: Vietnamese CV ONLY (zero stacking/duplication) + 1-click switch to README.en.md
+    vi_bar = (
+        '<p align="center">\n'
+        '  <picture><img src="profile/btn_vi_on.svg" height="32" alt="Tiếng Việt" /></picture>\n'
+        '  &nbsp;\n'
+        '  <a href="README.en.md"><picture><img src="profile/btn_en_off.svg" height="32" alt="English" /></picture></a>\n'
+        '</p>'
+    )
     md_vi = [
         '<div align="center">',
         "",
-        '<details>',
-        '<summary><b>🌐 Switch to English CV (Click to view English version / Bấm để xem bản Tiếng Anh)</b></summary>',
-        '<br/>',
-        render_cv_blocks("en"),
-        '<hr/>',
-        '</details>',
+        vi_bar,
         "",
         render_cv_blocks("vi"),
         "",
@@ -1000,16 +1002,19 @@ def write_readmes():
     ]
     (root / "README.md").write_text("\n".join(md_vi), encoding="utf-8")
 
-    # Standalone README.en.md kept in sync
+    # README.en.md: English CV ONLY (zero stacking/duplication) + 1-click return to GitHub Profile (Vietnamese)
+    vi_home = f"https://github.com/{user}" if user else "README.md"
+    en_bar = (
+        '<p align="center">\n'
+        f'  <a href="{e(vi_home)}"><picture><img src="profile/btn_vi_off.svg" height="32" alt="Tiếng Việt" /></picture></a>\n'
+        '  &nbsp;\n'
+        '  <picture><img src="profile/btn_en_on.svg" height="32" alt="English" /></picture>\n'
+        '</p>'
+    )
     md_en = [
         '<div align="center">',
         "",
-        '<details>',
-        '<summary><b>🌐 Chuyển sang CV Tiếng Việt (Click to view Vietnamese version)</b></summary>',
-        '<br/>',
-        render_cv_blocks("vi"),
-        '<hr/>',
-        '</details>',
+        en_bar,
         "",
         render_cv_blocks("en"),
         "",
