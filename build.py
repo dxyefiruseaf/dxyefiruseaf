@@ -921,57 +921,104 @@ def game(dest):
     """
     save_svg(dest, "game", 850, 180, s, "./mario-runner --auto", css=css, defs=defs)
 
-def write_readme(lang_code):
+def render_cv_blocks(lang_code):
     is_vi = lang_code == "vi"
     loc = cfg[lang_code]
     prefix = "profile" if is_vi else "profile/en"
-    out_file = root / ("README.md" if is_vi else "README.en.md")
 
-    # Wrapping every non-external image in <a href="#cv-top"> prevents GitHub from auto-linking to /blob/main/profile/*.svg!
-    def card_img(path, w="100%", alt="", href="#cv-top"):
-        img = f'<img src="{path}" width="{w}" alt="{e(alt)}" />'
-        return f'<a href="{e(href)}">{img}</a>'
+    # Using <picture><img .../></picture> prevents GitHub from auto-wrapping images in <a> links to /blob/main/...
+    def static_img(path, w="100%", alt=""):
+        return f'<picture><img src="{path}" width="{w}" alt="{e(alt)}" /></picture>'
 
-    # Language switcher buttons at the very top of the CV
-    vi_btn = f'<a href="README.md"><img src="profile/btn_vi_{"on" if is_vi else "off"}.svg" height="32" alt="Tiếng Việt" /></a>'
-    en_btn = f'<a href="README.en.md"><img src="profile/btn_en_{"off" if is_vi else "on"}.svg" height="32" alt="English" /></a>'
+    def link_img(path, w, alt, url):
+        if not url:
+            return static_img(path, w, alt)
+        return f'<a href="{e(url)}"><picture><img src="{path}" width="{w}" alt="{e(alt)}" /></picture></a>'
 
-    md = [
-        '<div align="center">',
-        '<a id="cv-top"></a>',
-        "",
-        f'{vi_btn} &nbsp; {en_btn}',
-        "",
-        card_img(f"{prefix}/header.svg", "100%", cfg["display_name"]),
-        card_img(f"{prefix}/summary.svg", "100%", "CV Summary"),
-        card_img(f"{prefix}/experience.svg", "100%", "Work Experience"),
-        card_img(f"{prefix}/skills.svg", "100%", "Unified Dev & QA Skills"),
-        card_img("profile/stack.svg", "100%", "Tech Stack: " + ", ".join(icons)),
-        card_img(f"{prefix}/achievements.svg", "100%", "Education, Awards & Certificates"),
-    ]
-    for i, p in enumerate(loc["projects"]):
-        href = p["url"] if p.get("url") else "#cv-top"
-        md.append(card_img(f"{prefix}/project{i+1}.svg", "49%", p["title"], href=href))
-    md += [
-        card_img(f"{prefix}/stats.svg", "49%", "GitHub Stats"),
-        card_img(f"{prefix}/languages.svg", "49%", "Top Languages"),
-        card_img(f"{prefix}/activity.svg", "100%", "Commit Activity"),
-        card_img("profile/game.svg", "100%", "Mario Auto-Runner Mini Game"),
-        "",
-        " · ".join(
-            f'<a href="{e(url)}"><b>{n}</b></a>'
-            for n, url in [
-                ("GitHub", f"https://github.com/{user}" if user else ""),
-                ("LinkedIn", cfg["linkedin"]),
-                ("Email", "mailto:" + cfg["email"]),
-                (f"Tel: {cfg['phone']}", f"tel:{cfg['phone']}"),
-            ] if url
+    p = loc["projects"]
+    blocks = [
+        f'<p align="center">{static_img(f"{prefix}/header.svg", "100%", cfg["display_name"])}</p>',
+        f'<p align="center">{static_img(f"{prefix}/summary.svg", "100%", "CV Summary")}</p>',
+        f'<p align="center">{static_img(f"{prefix}/experience.svg", "100%", "Work Experience")}</p>',
+        f'<p align="center">{static_img(f"{prefix}/skills.svg", "100%", "Unified Dev & QA Skills")}</p>',
+        f'<p align="center">{static_img("profile/stack.svg", "100%", "Tech Stack: " + ", ".join(icons))}</p>',
+        f'<p align="center">{static_img(f"{prefix}/achievements.svg", "100%", "Education, Awards & Certificates")}</p>',
+        # Projects neatly grouped in explicit rows so 5th project never collides with git stats
+        (
+            '<p align="center">\n'
+            f'  {link_img(f"{prefix}/project1.svg", "49%", p[0]["title"], p[0].get("url"))}\n'
+            f'  {link_img(f"{prefix}/project2.svg", "49%", p[1]["title"], p[1].get("url"))}\n'
+            '</p>'
         ),
+        (
+            '<p align="center">\n'
+            f'  {link_img(f"{prefix}/project3.svg", "49%", p[2]["title"], p[2].get("url"))}\n'
+            f'  {link_img(f"{prefix}/project4.svg", "49%", p[3]["title"], p[3].get("url"))}\n'
+            '</p>'
+        ),
+        f'<p align="center">{link_img(f"{prefix}/project5.svg", "49%", p[4]["title"], p[4].get("url"))}</p>',
+        # GitHub Stats & Languages always side-by-side on their own aligned row
+        (
+            '<p align="center">\n'
+            f'  {static_img(f"{prefix}/stats.svg", "49%", "GitHub Stats")}\n'
+            f'  {static_img(f"{prefix}/languages.svg", "49%", "Top Languages")}\n'
+            '</p>'
+        ),
+        f'<p align="center">{static_img(f"{prefix}/activity.svg", "100%", "Commit Activity")}</p>',
+        f'<p align="center">{static_img("profile/game.svg", "100%", "Mario Auto-Runner Mini Game")}</p>',
+    ]
+    return "\n".join(blocks)
+
+def write_readmes():
+    links_html = " · ".join(
+        f'<a href="{e(url)}"><b>{n}</b></a>'
+        for n, url in [
+            ("GitHub", f"https://github.com/{user}" if user else ""),
+            ("LinkedIn", cfg["linkedin"]),
+            ("Email", "mailto:" + cfg["email"]),
+            (f"Tel: {cfg['phone']}", f"tel:{cfg['phone']}"),
+        ] if url
+    )
+
+    # Main README.md: Vietnamese default + in-page collapsible English CV at top (stays on profile, never navigates to repo source!)
+    md_vi = [
+        '<div align="center">',
+        "",
+        '<details>',
+        '<summary><b>🌐 Switch to English CV (Click to view English version / Bấm để xem bản Tiếng Anh)</b></summary>',
+        '<br/>',
+        render_cv_blocks("en"),
+        '<hr/>',
+        '</details>',
+        "",
+        render_cv_blocks("vi"),
+        "",
+        f'<p align="center">{links_html}</p>',
         "",
         "</div>",
         "",
     ]
-    out_file.write_text("\n".join(md), encoding="utf-8")
+    (root / "README.md").write_text("\n".join(md_vi), encoding="utf-8")
+
+    # Standalone README.en.md kept in sync
+    md_en = [
+        '<div align="center">',
+        "",
+        '<details>',
+        '<summary><b>🌐 Chuyển sang CV Tiếng Việt (Click to view Vietnamese version)</b></summary>',
+        '<br/>',
+        render_cv_blocks("vi"),
+        '<hr/>',
+        '</details>',
+        "",
+        render_cv_blocks("en"),
+        "",
+        f'<p align="center">{links_html}</p>',
+        "",
+        "</div>",
+        "",
+    ]
+    (root / "README.en.md").write_text("\n".join(md_en), encoding="utf-8")
 
 def preview():
     header_vi = (out_root / "header.svg").read_text(encoding="utf-8")
@@ -1024,6 +1071,13 @@ def preview():
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }}
+    .row-center {{
+      display: flex;
+      justify-content: center;
+    }}
+    .row-center object {{
+      width: calc(50% - 5px);
+    }}
     .banner-box svg {{
       width: 100%;
       height: auto;
@@ -1070,9 +1124,8 @@ def preview():
       <object id="c-project3" type="image/svg+xml" data="profile/project3.svg"></object>
       <object id="c-project4" type="image/svg+xml" data="profile/project4.svg"></object>
     </div>
-    <div class="row">
+    <div class="row-center">
       <object id="c-project5" type="image/svg+xml" data="profile/project5.svg"></object>
-      <div></div>
     </div>
 
     <div class="row">
@@ -1188,6 +1241,6 @@ for code, dest in (("vi", out_root), ("en", out_root / "en")):
     stats(dest, loc, u)
     langs(dest, loc, u)
     activity(dest, loc, u)
-    write_readme(code)
 
+write_readmes()
 preview()
