@@ -925,47 +925,45 @@ def render_cv_blocks(lang_code):
     is_vi = lang_code == "vi"
     loc = cfg[lang_code]
     prefix = "profile" if is_vi else "profile/en"
+    pages_base = f"https://{user}.github.io/DangTruongDuy_CV/"
+    lang_q = "" if is_vi else "?lang=en"
 
-    # Using <picture><img .../></picture> prevents GitHub from auto-wrapping images in <a> links to /blob/main/...
-    def static_img(path, w="100%", alt=""):
-        return f'<picture><img src="{path}" width="{w}" alt="{e(alt)}" /></picture>'
+    def section_url(sec):
+        return f"{pages_base}{lang_q}#{sec}"
 
-    def link_img(path, w, alt, url):
-        if not url:
-            return static_img(path, w, alt)
-        return f'<a href="{e(url)}"><picture><img src="{path}" width="{w}" alt="{e(alt)}" /></picture></a>'
+    def box_link(path, w, alt, sec, custom_url=""):
+        href = custom_url or section_url(sec)
+        return f'<a href="{e(href)}"><picture><img src="{path}" width="{w}" alt="{e(alt)}" /></picture></a>'
 
     p = loc["projects"]
     blocks = [
-        f'<p align="center">{static_img(f"{prefix}/header.svg", "100%", cfg["display_name"])}</p>',
-        f'<p align="center">{static_img(f"{prefix}/summary.svg", "100%", "CV Summary")}</p>',
-        f'<p align="center">{static_img(f"{prefix}/experience.svg", "100%", "Work Experience")}</p>',
-        f'<p align="center">{static_img(f"{prefix}/skills.svg", "100%", "Unified Dev & QA Skills")}</p>',
-        f'<p align="center">{static_img("profile/stack.svg", "100%", "Tech Stack: " + ", ".join(icons))}</p>',
-        f'<p align="center">{static_img(f"{prefix}/achievements.svg", "100%", "Education, Awards & Certificates")}</p>',
-        # Projects neatly grouped in explicit rows so 5th project never collides with git stats
+        f'<p align="center">{box_link(f"{prefix}/header.svg", "100%", cfg["display_name"], "header")}</p>',
+        f'<p align="center">{box_link(f"{prefix}/summary.svg", "100%", "CV Summary", "summary")}</p>',
+        f'<p align="center">{box_link(f"{prefix}/experience.svg", "100%", "Work Experience", "experience")}</p>',
+        f'<p align="center">{box_link(f"{prefix}/skills.svg", "100%", "Unified Dev & QA Skills", "skills")}</p>',
+        f'<p align="center">{box_link("profile/stack.svg", "100%", "Tech Stack: " + ", ".join(icons), "stack")}</p>',
+        f'<p align="center">{box_link(f"{prefix}/achievements.svg", "100%", "Education, Awards & Certificates", "achievements")}</p>',
         (
             '<p align="center">\n'
-            f'  {link_img(f"{prefix}/project1.svg", "49%", p[0]["title"], p[0].get("url"))}\n'
-            f'  {link_img(f"{prefix}/project2.svg", "49%", p[1]["title"], p[1].get("url"))}\n'
+            f'  {box_link(f"{prefix}/project1.svg", "49%", p[0]["title"], "projects", p[0].get("url"))}\n'
+            f'  {box_link(f"{prefix}/project2.svg", "49%", p[1]["title"], "projects", p[1].get("url"))}\n'
             '</p>'
         ),
         (
             '<p align="center">\n'
-            f'  {link_img(f"{prefix}/project3.svg", "49%", p[2]["title"], p[2].get("url"))}\n'
-            f'  {link_img(f"{prefix}/project4.svg", "49%", p[3]["title"], p[3].get("url"))}\n'
+            f'  {box_link(f"{prefix}/project3.svg", "49%", p[2]["title"], "projects", p[2].get("url"))}\n'
+            f'  {box_link(f"{prefix}/project4.svg", "49%", p[3]["title"], "projects", p[3].get("url"))}\n'
             '</p>'
         ),
-        f'<p align="center">{link_img(f"{prefix}/project5.svg", "49%", p[4]["title"], p[4].get("url"))}</p>',
-        # GitHub Stats & Languages always side-by-side on their own aligned row
+        f'<p align="center">{box_link(f"{prefix}/project5.svg", "49%", p[4]["title"], "projects", p[4].get("url"))}</p>',
         (
             '<p align="center">\n'
-            f'  {static_img(f"{prefix}/stats.svg", "49%", "GitHub Stats")}\n'
-            f'  {static_img(f"{prefix}/languages.svg", "49%", "Top Languages")}\n'
+            f'  {box_link(f"{prefix}/stats.svg", "49%", "GitHub Stats", "stats")}\n'
+            f'  {box_link(f"{prefix}/languages.svg", "49%", "Top Languages", "stats")}\n'
             '</p>'
         ),
-        f'<p align="center">{static_img(f"{prefix}/activity.svg", "100%", "Commit Activity")}</p>',
-        f'<p align="center">{static_img("profile/game.svg", "100%", "Mario Auto-Runner Mini Game")}</p>',
+        f'<p align="center">{box_link(f"{prefix}/activity.svg", "100%", "Commit Activity", "activity")}</p>',
+        f'<p align="center">{box_link("profile/game.svg", "100%", "Mario Auto-Runner Mini Game", "game")}</p>',
     ]
     return "\n".join(blocks)
 
@@ -1183,6 +1181,9 @@ def write_interactive_page():
     .wrap.fading {{ opacity: 0.45; }}
 
     /* Subtle 3D tilt + hover glow container */
+    .card-shell, .anchor-sec {{
+      scroll-margin-top: 76px;
+    }}
     .card-shell {{
       position: relative;
       border-radius: 9px;
@@ -1191,6 +1192,13 @@ def write_interactive_page():
     }}
     .card-shell:hover {{
       box-shadow: 0 10px 26px rgba(215, 20, 28, 0.16);
+    }}
+    .target-flash {{
+      animation: targetGlow 1.5s ease-out;
+    }}
+    @keyframes targetGlow {{
+      0% {{ box-shadow: 0 0 0 3px #d7141c, 0 0 28px rgba(215, 20, 28, 0.55); }}
+      100% {{ box-shadow: 0 0 0 0 rgba(215, 20, 28, 0); }}
     }}
     .row {{
       display: grid;
@@ -1407,18 +1415,18 @@ def write_interactive_page():
   </header>
 
   <main id="cv-wrap" class="wrap">
-    <div class="card-shell">
+    <div id="header" class="card-shell">
       <div id="banner-vi" class="banner-box">{header_vi}</div>
       <div id="banner-en" class="banner-box hidden">{header_en}</div>
     </div>
 
-    <div class="card-shell tilt"><object id="c-summary" type="image/svg+xml" data="profile/summary.svg"></object></div>
-    <div class="card-shell tilt"><object id="c-experience" type="image/svg+xml" data="profile/experience.svg"></object></div>
-    <div class="card-shell tilt"><object id="c-skills" type="image/svg+xml" data="profile/skills.svg"></object></div>
-    <div class="card-shell tilt"><object type="image/svg+xml" data="profile/stack.svg"></object></div>
-    <div class="card-shell tilt"><object id="c-achievements" type="image/svg+xml" data="profile/achievements.svg"></object></div>
+    <div id="summary" class="card-shell tilt"><object id="c-summary" type="image/svg+xml" data="profile/summary.svg"></object></div>
+    <div id="experience" class="card-shell tilt"><object id="c-experience" type="image/svg+xml" data="profile/experience.svg"></object></div>
+    <div id="skills" class="card-shell tilt"><object id="c-skills" type="image/svg+xml" data="profile/skills.svg"></object></div>
+    <div id="stack" class="card-shell tilt"><object type="image/svg+xml" data="profile/stack.svg"></object></div>
+    <div id="achievements" class="card-shell tilt"><object id="c-achievements" type="image/svg+xml" data="profile/achievements.svg"></object></div>
 
-    <div class="row">
+    <div id="projects" class="row anchor-sec">
       <div class="card-shell tilt"><object id="c-project1" type="image/svg+xml" data="profile/project1.svg"></object></div>
       <div class="card-shell tilt"><object id="c-project2" type="image/svg+xml" data="profile/project2.svg"></object></div>
     </div>
@@ -1445,14 +1453,14 @@ def write_interactive_page():
       </div>
     </div>
 
-    <div class="row">
+    <div id="stats" class="row anchor-sec">
       <div class="card-shell tilt"><object id="c-stats" type="image/svg+xml" data="profile/stats.svg"></object></div>
       <div class="card-shell tilt"><object id="c-languages" type="image/svg+xml" data="profile/languages.svg"></object></div>
     </div>
-    <div class="card-shell tilt"><object id="c-activity" type="image/svg+xml" data="profile/activity.svg"></object></div>
+    <div id="activity" class="card-shell tilt"><object id="c-activity" type="image/svg+xml" data="profile/activity.svg"></object></div>
 
     <!-- Interactive Auto-Run + Playable Mario QA Mini-Game -->
-    <section class="game-card card-shell">
+    <section id="game" class="game-card card-shell">
       <div class="game-top">
         <div class="game-title">$ ./mario-runner --interactive <span class="blink-cur"></span></div>
         <div class="game-hud">
@@ -1527,6 +1535,25 @@ def write_interactive_page():
       }});
       setTimeout(() => wrap.classList.remove("fading"), 160);
     }}
+
+    // Handle initial ?lang=en and #section anchor highlight on arrival from GitHub Profile
+    (() => {{
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("lang") === "en") setLang("en");
+      function focusHash() {{
+        const hash = window.location.hash.replace("#", "");
+        if (!hash) return;
+        const target = document.getElementById(hash);
+        if (target) {{
+          target.scrollIntoView({{ behavior: "smooth", block: "start" }});
+          target.classList.remove("target-flash");
+          void target.offsetWidth;
+          target.classList.add("target-flash");
+        }}
+      }}
+      window.addEventListener("hashchange", focusHash);
+      if (window.location.hash) setTimeout(focusHash, 220);
+    }})();
 
     // Scroll progress bar
     window.addEventListener("scroll", () => {{
