@@ -973,6 +973,7 @@ def write_readmes():
     links_html = " · ".join(
         f'<a href="{e(url)}"><b>{n}</b></a>'
         for n, url in [
+            ("Interactive CV", f"https://{user}.github.io/DangTruongDuy_CV/" if user else ""),
             ("GitHub", f"https://github.com/{user}" if user else ""),
             ("LinkedIn", cfg["linkedin"]),
             ("Email", "mailto:" + cfg["email"]),
@@ -1028,64 +1029,187 @@ def write_readmes():
     ]
     (root / "README.en.md").write_text("\n".join(md_en), encoding="utf-8")
 
-def preview():
+def write_interactive_page():
     header_vi = (out_root / "header.svg").read_text(encoding="utf-8")
     header_en = (out_root / "en" / "header.svg").read_text(encoding="utf-8")
     html = f"""<!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV Profile Preview — {e(cfg["display_name"])}</title>
+  <title>Interactive CV — {e(cfg["display_name"])} | Full-Stack Dev &amp; Software Tester</title>
+  <meta name="description" content="Interactive CV of {e(cfg['display_name'])} — Full-Stack Developer &amp; Software Tester (QA)" />
   <style>
+    :root {{
+      --page-bg: #161010;
+      --bar-bg: rgba(29, 19, 18, 0.88);
+      --bar-border: rgba(240, 207, 196, 0.25);
+      --bar-text: #fdf1ea;
+      --cream: #fdf1ea;
+      --red: #d7141c;
+      --ink: #2b1512;
+      --mute: #98706a;
+      --line: #f0cfc4;
+    }}
+    [data-theme="light"] {{
+      --page-bg: #f6e7df;
+      --bar-bg: rgba(253, 241, 234, 0.92);
+      --bar-border: #f0cfc4;
+      --bar-text: #2b1512;
+    }}
     * {{ box-sizing: border-box; }}
+    html {{ scroll-behavior: smooth; }}
     body {{
       margin: 0;
-      padding: 24px 16px 48px;
-      background: #161010;
+      padding: 68px 16px 56px;
+      background: var(--page-bg);
+      color: var(--bar-text);
       display: flex;
       justify-content: center;
       font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace;
+      transition: background .3s ease, color .3s ease;
+      overflow-x: hidden;
     }}
+
+    /* Top scroll progress bar */
+    #scroll-progress {{
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #d7141c, #ff5e62, #f2aaa0);
+      z-index: 1000;
+      transition: width .08s linear;
+    }}
+
+    /* Sticky Terminal Control Bar */
+    .topbar {{
+      position: fixed;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(850px, calc(100% - 24px));
+      background: var(--bar-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--bar-border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 900;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }}
+    .brand {{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }}
+    .bug-counter {{
+      background: rgba(215, 20, 28, 0.16);
+      border: 1px solid rgba(215, 20, 28, 0.45);
+      color: #ff6b72;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      white-space: nowrap;
+      transition: transform .2s ease;
+    }}
+    [data-theme="light"] .bug-counter {{ color: #d7141c; background: #f8e0d8; }}
+    .bug-counter.pop {{ transform: scale(1.18); }}
+
+    .lang-bar {{
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }}
+    .lang-btn {{
+      border: 1.3px solid var(--line);
+      background: var(--cream);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all .2s ease;
+    }}
+    .lang-btn:hover {{ border-color: var(--red); transform: translateY(-1px); }}
+    .lang-btn.active {{
+      background: var(--red);
+      color: var(--cream);
+      border-color: var(--red);
+      box-shadow: 0 2px 10px rgba(215, 20, 28, 0.35);
+    }}
+
+    .actions {{
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }}
+    .act-btn {{
+      border: 1px solid var(--bar-border);
+      background: transparent;
+      color: var(--bar-text);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all .2s ease;
+      white-space: nowrap;
+    }}
+    .act-btn:hover {{
+      border-color: var(--red);
+      color: var(--red);
+      transform: translateY(-1px);
+    }}
+
     .wrap {{
       width: 100%;
       max-width: 850px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }}
-    .lang-bar {{
-      display: flex;
-      justify-content: center;
       gap: 12px;
-      margin-bottom: 4px;
+      transition: opacity .2s ease;
     }}
-    .lang-btn {{
-      border: 1.4px solid #f0cfc4;
-      background: #fdf1ea;
-      color: #2b1512;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 7px 20px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all .2s ease;
+    .wrap.fading {{ opacity: 0.45; }}
+
+    /* Subtle 3D tilt + hover glow container */
+    .card-shell {{
+      position: relative;
+      border-radius: 9px;
+      transition: transform .18s ease-out, box-shadow .25s ease;
+      will-change: transform;
     }}
-    .lang-btn:hover {{ border-color: #d7141c; transform: translateY(-2px); }}
-    .lang-btn.active {{ background: #d7141c; color: #fdf1ea; border-color: #d7141c; }}
+    .card-shell:hover {{
+      box-shadow: 0 10px 26px rgba(215, 20, 28, 0.16);
+    }}
     .row {{
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
     }}
     .row-center {{
       display: flex;
       justify-content: center;
     }}
-    .row-center object {{
-      width: calc(50% - 5px);
+    .row-center .card-shell {{
+      width: calc(50% - 6px);
     }}
+    @media (max-width: 720px) {{
+      body {{ padding-top: 108px; }}
+      .row {{ grid-template-columns: 1fr; }}
+      .row-center .card-shell {{ width: 100%; }}
+    }}
+
     .banner-box svg {{
       width: 100%;
       height: auto;
@@ -1098,50 +1222,251 @@ def preview():
     }}
     .hidden {{ display: none !important; }}
     object {{ width: 100%; display: block; }}
+
+    .proj-link {{
+      position: relative;
+      display: block;
+      text-decoration: none;
+    }}
+    .proj-open-badge {{
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: var(--red);
+      color: var(--cream);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all .2s ease;
+      pointer-events: none;
+    }}
+    .proj-link:hover .proj-open-badge {{
+      opacity: 1;
+      transform: translateY(0);
+    }}
+
+    /* Interactive Playable + Auto-Run Mario Card */
+    .game-card {{
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 18px 16px;
+      color: var(--ink);
+      transition: border-color .25s ease;
+    }}
+    .game-card:hover {{ border-color: var(--red); }}
+    .game-top {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }}
+    .game-title {{
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }}
+    .blink-cur {{
+      display: inline-block;
+      width: 7px; height: 14px;
+      background: var(--red);
+      border-radius: 1px;
+      animation: curBlink 1.1s steps(1, end) infinite;
+    }}
+    @keyframes curBlink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+    .game-hud {{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }}
+    .hud-pill {{
+      background: #f8e0d8;
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }}
+    .hud-pill span {{ color: var(--red); }}
+    .mode-btn {{
+      border: 1px solid var(--red);
+      background: var(--red);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }}
+    .mode-btn.auto {{ background: #f8e0d8; color: var(--red); }}
+    #mario-canvas {{
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1.2px solid var(--line);
+      border-radius: 6px;
+      background: #fff8f4;
+      cursor: pointer;
+    }}
+    .game-hint {{
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--mute);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }}
+
+    /* Toast notification */
+    #toast {{
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: var(--cream);
+      border: 1.2px solid var(--red);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all .22s ease;
+      z-index: 1200;
+    }}
+    #toast.show {{ opacity: 1; transform: translateX(-50%) translateY(0); }}
+
+    /* Crawling QA Bug Hunter sprite */
+    .roam-bug {{
+      position: fixed;
+      z-index: 950;
+      cursor: crosshair;
+      user-select: none;
+      padding: 6px;
+      transition: transform .15s ease;
+    }}
+    .roam-bug:hover {{ transform: scale(1.25); }}
+    .bug-burst {{
+      position: fixed;
+      z-index: 960;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 700;
+      pointer-events: none;
+      animation: burstUp .85s ease-out forwards;
+    }}
+    @keyframes burstUp {{
+      0% {{ opacity: 1; transform: translateY(0) scale(1); }}
+      100% {{ opacity: 0; transform: translateY(-28px) scale(1.25); }}
+    }}
+
     .links {{
       text-align: center;
-      margin-top: 8px;
-      color: #f0cfc4;
-      font-size: 14px;
+      margin-top: 6px;
+      color: var(--mute);
+      font-size: 13.5px;
     }}
-    .links a {{ color: #fdf1ea; text-decoration: none; font-weight: 700; }}
-    .links a:hover {{ color: #e4595a; }}
+    .links a {{ color: var(--bar-text); text-decoration: none; font-weight: 700; }}
+    .links a:hover {{ color: var(--red); }}
+
+    @media print {{
+      body {{ background: #ffffff !important; padding: 0 !important; }}
+      .topbar, #scroll-progress, .game-card, .roam-bug, #toast {{ display: none !important; }}
+      .card-shell {{ box-shadow: none !important; transform: none !important; break-inside: avoid; }}
+    }}
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div id="scroll-progress"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span>$ ./duy-cv</span>
+      <span id="bug-counter" class="bug-counter" title="Click crawling pixel bugs to fix them!">Bugs Fixed: 0</span>
+    </div>
     <div class="lang-bar">
-      <button id="btn-vi" class="lang-btn active" onclick="setLang('vi')">VN · Tiếng Việt</button>
-      <button id="btn-en" class="lang-btn" onclick="setLang('en')">EN · English</button>
+      <button id="btn-vi" class="lang-btn active" onclick="setLang('vi')">VN Tiếng Việt ●</button>
+      <button id="btn-en" class="lang-btn" onclick="setLang('en')">EN English</button>
+    </div>
+    <div class="actions">
+      <button class="act-btn" onclick="copyText('{e(cfg['email'])}', 'Email')" title="Copy Email">✉ Email</button>
+      <button class="act-btn" onclick="copyText('{e(cfg['phone'])}', 'SĐT')" title="Copy Phone">📞 Tel</button>
+      <button class="act-btn" onclick="window.print()" title="Print / Save PDF">⬇ PDF</button>
+      <button id="theme-btn" class="act-btn" onclick="toggleTheme()" title="Toggle Light/Dark">☀</button>
+    </div>
+  </header>
+
+  <main id="cv-wrap" class="wrap">
+    <div class="card-shell">
+      <div id="banner-vi" class="banner-box">{header_vi}</div>
+      <div id="banner-en" class="banner-box hidden">{header_en}</div>
     </div>
 
-    <div id="banner-vi" class="banner-box">{header_vi}</div>
-    <div id="banner-en" class="banner-box hidden">{header_en}</div>
-
-    <object id="c-summary" type="image/svg+xml" data="profile/summary.svg"></object>
-    <object id="c-experience" type="image/svg+xml" data="profile/experience.svg"></object>
-    <object id="c-skills" type="image/svg+xml" data="profile/skills.svg"></object>
-    <object type="image/svg+xml" data="profile/stack.svg"></object>
-    <object id="c-achievements" type="image/svg+xml" data="profile/achievements.svg"></object>
+    <div class="card-shell tilt"><object id="c-summary" type="image/svg+xml" data="profile/summary.svg"></object></div>
+    <div class="card-shell tilt"><object id="c-experience" type="image/svg+xml" data="profile/experience.svg"></object></div>
+    <div class="card-shell tilt"><object id="c-skills" type="image/svg+xml" data="profile/skills.svg"></object></div>
+    <div class="card-shell tilt"><object type="image/svg+xml" data="profile/stack.svg"></object></div>
+    <div class="card-shell tilt"><object id="c-achievements" type="image/svg+xml" data="profile/achievements.svg"></object></div>
 
     <div class="row">
-      <object id="c-project1" type="image/svg+xml" data="profile/project1.svg"></object>
-      <object id="c-project2" type="image/svg+xml" data="profile/project2.svg"></object>
+      <div class="card-shell tilt"><object id="c-project1" type="image/svg+xml" data="profile/project1.svg"></object></div>
+      <div class="card-shell tilt"><object id="c-project2" type="image/svg+xml" data="profile/project2.svg"></object></div>
     </div>
     <div class="row">
-      <object id="c-project3" type="image/svg+xml" data="profile/project3.svg"></object>
-      <object id="c-project4" type="image/svg+xml" data="profile/project4.svg"></object>
+      <div class="card-shell tilt">
+        <a class="proj-link" href="https://github.com/PhanQuangHuy2310/DATN" target="_blank" rel="noopener">
+          <object id="c-project3" type="image/svg+xml" data="profile/project3.svg" style="pointer-events:none"></object>
+          <span class="proj-open-badge">Open Repo ↗</span>
+        </a>
+      </div>
+      <div class="card-shell tilt">
+        <a class="proj-link" href="https://bitcoinadvisor.vercel.app/" target="_blank" rel="noopener">
+          <object id="c-project4" type="image/svg+xml" data="profile/project4.svg" style="pointer-events:none"></object>
+          <span class="proj-open-badge">Live Demo ↗</span>
+        </a>
+      </div>
     </div>
     <div class="row-center">
-      <object id="c-project5" type="image/svg+xml" data="profile/project5.svg"></object>
+      <div class="card-shell tilt">
+        <a class="proj-link" href="https://github.com/PhanQuangHuy2310/ttcn" target="_blank" rel="noopener">
+          <object id="c-project5" type="image/svg+xml" data="profile/project5.svg" style="pointer-events:none"></object>
+          <span class="proj-open-badge">Open Repo ↗</span>
+        </a>
+      </div>
     </div>
 
     <div class="row">
-      <object id="c-stats" type="image/svg+xml" data="profile/stats.svg"></object>
-      <object id="c-languages" type="image/svg+xml" data="profile/languages.svg"></object>
+      <div class="card-shell tilt"><object id="c-stats" type="image/svg+xml" data="profile/stats.svg"></object></div>
+      <div class="card-shell tilt"><object id="c-languages" type="image/svg+xml" data="profile/languages.svg"></object></div>
     </div>
-    <object id="c-activity" type="image/svg+xml" data="profile/activity.svg"></object>
-    <object type="image/svg+xml" data="profile/game.svg"></object>
+    <div class="card-shell tilt"><object id="c-activity" type="image/svg+xml" data="profile/activity.svg"></object></div>
+
+    <!-- Interactive Auto-Run + Playable Mario QA Mini-Game -->
+    <section class="game-card card-shell">
+      <div class="game-top">
+        <div class="game-title">$ ./mario-runner --interactive <span class="blink-cur"></span></div>
+        <div class="game-hud">
+          <span class="hud-pill">SCORE <span id="g-score">0000</span></span>
+          <span class="hud-pill">HI <span id="g-hi">0000</span></span>
+          <button id="g-mode-btn" class="mode-btn auto" onclick="toggleGameMode()">AUTO-RUN</button>
+        </div>
+      </div>
+      <canvas id="mario-canvas" width="810" height="132"></canvas>
+      <div class="game-hint">
+        <span id="g-hint-txt">Click vào game hoặc bấm [Space / ↑] để nhảy &amp; dẫm bug!</span>
+        <span>WORLD 1-1 · QA EDITION</span>
+      </div>
+    </section>
 
     <div class="links">
       <a href="https://github.com/{e(user)}" target="_blank">GitHub</a> ·
@@ -1149,8 +1474,81 @@ def preview():
       <a href="mailto:{e(cfg['email'])}">Email</a> ·
       <a href="tel:{e(cfg['phone'])}">Tel: {e(cfg['phone'])}</a>
     </div>
-  </div>
+  </main>
+
+  <div id="toast">Copied!</div>
+
   <script>
+    let currentLang = "vi";
+    let bugsFixed = 0;
+
+    function showToast(msg) {{
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 1800);
+    }}
+
+    function copyText(text, label) {{
+      navigator.clipboard?.writeText(text).then(
+        () => showToast(`${{label}}: ${{text}} — Copied ✓`),
+        () => showToast(`${{label}}: ${{text}}`)
+      );
+    }}
+
+    function toggleTheme() {{
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      document.getElementById("theme-btn").textContent = next === "dark" ? "☀" : "☾";
+    }}
+
+    function setLang(lang) {{
+      if (lang === currentLang) return;
+      currentLang = lang;
+      const wrap = document.getElementById("cv-wrap");
+      wrap.classList.add("fading");
+      const prefix = lang === "vi" ? "profile/" : "profile/en/";
+      const bVi = document.getElementById("btn-vi");
+      const bEn = document.getElementById("btn-en");
+      bVi.classList.toggle("active", lang === "vi");
+      bEn.classList.toggle("active", lang === "en");
+      bVi.textContent = lang === "vi" ? "VN Tiếng Việt ●" : "VN Tiếng Việt";
+      bEn.textContent = lang === "en" ? "EN English ●" : "EN English";
+      document.getElementById("banner-vi").classList.toggle("hidden", lang !== "vi");
+      document.getElementById("banner-en").classList.toggle("hidden", lang !== "en");
+      document.getElementById("g-hint-txt").textContent = lang === "vi"
+        ? "Click vào game hoặc bấm [Space / ↑] để nhảy & dẫm bug!"
+        : "Click game or press [Space / ↑] to jump & stomp bugs!";
+      ["summary", "experience", "skills", "achievements", "project1", "project2", "project3", "project4", "project5", "stats", "languages", "activity"].forEach((id) => {{
+        const el = document.getElementById("c-" + id);
+        if (el) el.setAttribute("data", prefix + id + ".svg");
+      }});
+      setTimeout(() => wrap.classList.remove("fading"), 160);
+    }}
+
+    // Scroll progress bar
+    window.addEventListener("scroll", () => {{
+      const h = document.documentElement;
+      const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById("scroll-progress").style.width = pct.toFixed(1) + "%";
+    }}, {{ passive: true }});
+
+    // Subtle 3D tilt on card shells
+    document.querySelectorAll(".tilt").forEach((el) => {{
+      el.addEventListener("mousemove", (ev) => {{
+        const r = el.getBoundingClientRect();
+        const x = (ev.clientX - r.left) / r.width - 0.5;
+        const y = (ev.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `perspective(900px) rotateX(${{(-y * 2.6).toFixed(2)}}deg) rotateY(${{(x * 2.6).toFixed(2)}}deg) translateY(-2px)`;
+      }});
+      el.addEventListener("mouseleave", () => {{
+        el.style.transform = "";
+      }});
+    }});
+
+    // 60fps spring-physics cursor repel on top banner (portrait + ocean-wave letters)
     function attachRepel(containerId) {{
       const svg = document.querySelector("#" + containerId + " svg");
       if (!svg) return;
@@ -1212,25 +1610,308 @@ def preview():
         rafId = (anyMoving || mouse.active) ? requestAnimationFrame(tick) : null;
       }}
     }}
-
     attachRepel("banner-vi");
     attachRepel("banner-en");
 
-    function setLang(lang) {{
-      const prefix = lang === "vi" ? "profile/" : "profile/en/";
-      document.getElementById("btn-vi").classList.toggle("active", lang === "vi");
-      document.getElementById("btn-en").classList.toggle("active", lang === "en");
-      document.getElementById("banner-vi").classList.toggle("hidden", lang !== "vi");
-      document.getElementById("banner-en").classList.toggle("hidden", lang !== "en");
-      ["summary", "experience", "skills", "achievements", "project1", "project2", "project3", "project4", "project5", "stats", "languages", "activity"].forEach((id) => {{
-        const el = document.getElementById("c-" + id);
-        if (el) el.setAttribute("data", prefix + id + ".svg");
-      }});
+    // QA Bug Hunter: cute crawling pixel bugs you can click to fix!
+    function bumpBugCounter() {{
+      bugsFixed += 1;
+      const el = document.getElementById("bug-counter");
+      el.textContent = `Bugs Fixed: ${{bugsFixed}}`;
+      el.classList.add("pop");
+      setTimeout(() => el.classList.remove("pop"), 220);
     }}
+
+    function spawnRoamBug() {{
+      if (document.querySelectorAll(".roam-bug").length >= 2) return;
+      const bug = document.createElement("div");
+      bug.className = "roam-bug";
+      bug.title = "Click to fix bug!";
+      bug.innerHTML = `<svg width="24" height="20" viewBox="0 0 8 6"><rect x="2" y="0" width="4" height="1" fill="#2b1512"/><rect x="1" y="1" width="6" height="4" fill="#2b1512"/><rect x="2" y="2" width="1" height="1" fill="#fff8f4"/><rect x="5" y="2" width="1" height="1" fill="#fff8f4"/><rect x="2" y="3" width="1" height="1" fill="#d7141c"/><rect x="5" y="3" width="1" height="1" fill="#d7141c"/><rect x="0" y="5" width="2" height="1" fill="#2b1512"/><rect x="6" y="5" width="2" height="1" fill="#2b1512"/></svg>`;
+      const fromLeft = Math.random() > 0.5;
+      let x = fromLeft ? -26 : window.innerWidth + 10;
+      const y = Math.floor(110 + Math.random() * Math.max(180, window.innerHeight - 200));
+      const speed = (fromLeft ? 1 : -1) * (0.7 + Math.random() * 0.7);
+      bug.style.left = x + "px";
+      bug.style.top = y + "px";
+      let alive = true;
+      bug.addEventListener("click", (ev) => {{
+        alive = false;
+        bug.remove();
+        bumpBugCounter();
+        const burst = document.createElement("div");
+        burst.className = "bug-burst";
+        burst.textContent = "FIXED! +1 ✓";
+        burst.style.left = ev.clientX + "px";
+        burst.style.top = ev.clientY + "px";
+        document.body.appendChild(burst);
+        setTimeout(() => burst.remove(), 850);
+      }});
+      document.body.appendChild(bug);
+      function step() {{
+        if (!alive) return;
+        x += speed;
+        bug.style.left = x + "px";
+        bug.style.top = (y + Math.sin(x * 0.08) * 3) + "px";
+        if (x < -40 || x > window.innerWidth + 40) {{
+          bug.remove();
+          return;
+        }}
+        requestAnimationFrame(step);
+      }}
+      requestAnimationFrame(step);
+    }}
+    setTimeout(spawnRoamBug, 4500);
+    setInterval(spawnRoamBug, 12000);
+
+    // Playable + Auto-Run Mario QA Mini-Game (HTML5 Canvas)
+    (() => {{
+      const cv = document.getElementById("mario-canvas");
+      const ctx = cv.getContext("2d");
+      const W = cv.width, H = cv.height, GY = 108;
+      let autoMode = true;
+      let score = 0;
+      let hi = parseInt(localStorage.getItem("duy_mario_hi") || "0", 10);
+      document.getElementById("g-hi").textContent = String(hi).padStart(4, "0");
+
+      const hero = {{ x: 118, y: GY, vy: 0, w: 22, h: 28, onGround: true, step: 0 }};
+      let scroll = 0;
+      let obstacles = [];
+      let popups = [];
+      let spawnTimer = 55;
+
+      function updateModeBtn() {{
+        const btn = document.getElementById("g-mode-btn");
+        btn.textContent = autoMode ? "AUTO-RUN" : "PLAY MODE";
+        btn.classList.toggle("auto", autoMode);
+      }}
+      window.toggleGameMode = () => {{
+        autoMode = !autoMode;
+        if (!autoMode) score = 0;
+        updateModeBtn();
+      }};
+
+      function jump(manual = false) {{
+        if (manual && autoMode) {{
+          autoMode = false;
+          score = 0;
+          updateModeBtn();
+        }}
+        if (hero.onGround) {{
+          hero.vy = -10.4;
+          hero.onGround = false;
+        }}
+      }}
+
+      cv.addEventListener("click", () => jump(true));
+      window.addEventListener("keydown", (ev) => {{
+        if (ev.code === "Space" || ev.code === "ArrowUp") {{
+          if (document.activeElement?.tagName !== "BUTTON") {{
+            ev.preventDefault();
+            jump(true);
+          }}
+        }}
+      }});
+
+      function addPopup(x, y, txt) {{
+        popups.push({{ x, y, txt, life: 36 }});
+      }}
+
+      function addScore(pts) {{
+        score += pts;
+        if (score > hi) {{
+          hi = score;
+          localStorage.setItem("duy_mario_hi", String(hi));
+          document.getElementById("g-hi").textContent = String(hi).padStart(4, "0");
+        }}
+        document.getElementById("g-score").textContent = String(score).padStart(4, "0");
+      }}
+
+      function spawnObstacle() {{
+        const r = Math.random();
+        if (r < 0.38) {{
+          obstacles.push({{ type: "pipe", x: W + 20, w: 26, h: 24 + Math.floor(Math.random() * 10), passed: false }});
+        }} else if (r < 0.72) {{
+          obstacles.push({{ type: "bug", x: W + 20, w: 20, h: 16, squished: false, fade: 22 }});
+        }} else {{
+          obstacles.push({{ type: "qblock", x: W + 20, y: 58, w: 20, h: 20, hit: false, bump: 0 }});
+        }}
+      }}
+
+      function drawMario(x, y, frame) {{
+        const top = y - hero.h;
+        ctx.fillStyle = "#d7141c";
+        ctx.fillRect(x + 4, top, 14, 5);
+        ctx.fillRect(x + 2, top + 4, 18, 3);
+        ctx.fillStyle = "#f2aaa0";
+        ctx.fillRect(x + 5, top + 7, 12, 7);
+        ctx.fillStyle = "#2b1512";
+        ctx.fillRect(x + 13, top + 8, 2, 2);
+        ctx.fillStyle = "#d7141c";
+        ctx.fillRect(x + 4, top + 14, 14, 8);
+        ctx.fillStyle = "#2b1512";
+        ctx.fillRect(x + 7, top + 14, 8, 8);
+        if (frame % 2 === 0 || !hero.onGround) {{
+          ctx.fillRect(x + 4, top + 22, 5, 6);
+          ctx.fillRect(x + 13, top + 22, 5, 6);
+        }} else {{
+          ctx.fillRect(x + 7, top + 22, 8, 6);
+        }}
+      }}
+
+      function loop() {{
+        const speed = 3.2;
+        scroll = (scroll + speed) % 48;
+        hero.step += 0.18;
+
+        // Auto-pilot AI
+        if (autoMode && hero.onGround) {{
+          for (const o of obstacles) {{
+            const dist = o.x - hero.x;
+            if (o.type === "pipe" && dist > 18 && dist < 58) {{ jump(false); break; }}
+            if (o.type === "bug" && !o.squished && dist > 26 && dist < 62) {{ jump(false); break; }}
+            if (o.type === "qblock" && !o.hit && dist > -4 && dist < 30) {{ jump(false); break; }}
+          }}
+        }}
+
+        // Physics
+        hero.vy += 0.58;
+        hero.y += hero.vy;
+        if (hero.y >= GY) {{
+          hero.y = GY;
+          hero.vy = 0;
+          hero.onGround = true;
+        }}
+
+        spawnTimer -= 1;
+        if (spawnTimer <= 0) {{
+          spawnObstacle();
+          spawnTimer = 68 + Math.floor(Math.random() * 44);
+        }}
+
+        // Clear sky
+        ctx.fillStyle = "#fff8f4";
+        ctx.fillRect(0, 0, W, H);
+
+        // Clouds
+        ctx.fillStyle = "#f0cfc4";
+        for (let i = 0; i < 4; i++) {{
+          const cx = ((i * 230 - scroll * 0.4) % (W + 80) + W + 80) % (W + 80) - 40;
+          const cy = 18 + (i % 2) * 14;
+          ctx.fillRect(cx + 6, cy, 20, 6);
+          ctx.fillRect(cx, cy + 4, 34, 7);
+        }}
+
+        // Brick ground
+        ctx.fillStyle = "#f0cfc4";
+        ctx.fillRect(0, GY, W, H - GY);
+        ctx.strokeStyle = "#d8b0a4";
+        ctx.lineWidth = 1;
+        for (let bx = -scroll; bx < W + 24; bx += 24) {{
+          ctx.strokeRect(bx, GY, 24, 12);
+          ctx.strokeRect(bx + 12, GY + 12, 24, 12);
+        }}
+        ctx.fillStyle = "#d7141c";
+        ctx.fillRect(0, GY, W, 2);
+
+        // Obstacles & Collisions
+        for (let i = obstacles.length - 1; i >= 0; i--) {{
+          const o = obstacles[i];
+          o.x -= speed;
+
+          if (o.type === "pipe") {{
+            const py = GY - o.h;
+            ctx.fillStyle = "#d7141c";
+            ctx.fillRect(o.x, py + 7, o.w, o.h - 7);
+            ctx.fillRect(o.x - 3, py, o.w + 6, 8);
+            ctx.strokeStyle = "#2b1512";
+            ctx.strokeRect(o.x, py + 7, o.w, o.h - 7);
+            ctx.strokeRect(o.x - 3, py, o.w + 6, 8);
+            if (!o.passed && o.x + o.w < hero.x) {{
+              o.passed = true;
+              addScore(25);
+            }}
+            if (!autoMode && hero.x + hero.w - 4 > o.x && hero.x + 4 < o.x + o.w && hero.y > py + 4) {{
+              score = 0;
+              document.getElementById("g-score").textContent = "0000";
+              addPopup(hero.x, hero.y - 34, "RETRY!");
+              obstacles.splice(i, 1);
+              continue;
+            }}
+          }} else if (o.type === "qblock") {{
+            if (o.bump > 0) o.bump -= 1;
+            const by = o.y - (o.bump > 0 ? 5 : 0);
+            ctx.fillStyle = o.hit ? "#f0cfc4" : "#f2aaa0";
+            ctx.fillRect(o.x, by, o.w, o.h);
+            ctx.strokeStyle = "#2b1512";
+            ctx.strokeRect(o.x, by, o.w, o.h);
+            ctx.fillStyle = "#d7141c";
+            ctx.font = "bold 12px Consolas, monospace";
+            ctx.fillText(o.hit ? "✓" : "?", o.x + 6, by + 14);
+            if (!o.hit && hero.vy < 0 && hero.x + hero.w > o.x && hero.x < o.x + o.w && hero.y - hero.h <= o.y + o.h + 4 && hero.y - hero.h >= o.y - 4) {{
+              o.hit = true;
+              o.bump = 8;
+              addScore(100);
+              addPopup(o.x + 2, o.y - 8, "+100");
+            }}
+          }} else if (o.type === "bug") {{
+            const bh = o.squished ? 5 : o.h;
+            const by = GY - bh;
+            ctx.fillStyle = "#2b1512";
+            ctx.fillRect(o.x, by, o.w, bh);
+            if (!o.squished) {{
+              ctx.fillStyle = "#fff8f4";
+              ctx.fillRect(o.x + 4, by + 4, 3, 3);
+              ctx.fillRect(o.x + 13, by + 4, 3, 3);
+              ctx.fillStyle = "#d7141c";
+              ctx.fillRect(o.x + 5, by + 6, 2, 2);
+              ctx.fillRect(o.x + 14, by + 6, 2, 2);
+              if (hero.x + hero.w - 3 > o.x && hero.x + 3 < o.x + o.w && hero.y >= by && hero.y <= GY + 2) {{
+                if (hero.vy > 0 || autoMode) {{
+                  o.squished = true;
+                  hero.vy = -6.5;
+                  addScore(150);
+                  bumpBugCounter();
+                  addPopup(o.x, by - 10, "FIXED!");
+                }} else {{
+                  score = 0;
+                  document.getElementById("g-score").textContent = "0000";
+                  addPopup(hero.x, hero.y - 34, "BUG HIT!");
+                  obstacles.splice(i, 1);
+                  continue;
+                }}
+              }}
+            }} else {{
+              o.fade -= 1;
+              if (o.fade <= 0) {{ obstacles.splice(i, 1); continue; }}
+            }}
+          }}
+
+          if (o.x < -50) obstacles.splice(i, 1);
+        }}
+
+        drawMario(hero.x, hero.y, Math.floor(hero.step));
+
+        // Floating popups
+        ctx.font = "bold 11px Consolas, monospace";
+        for (let i = popups.length - 1; i >= 0; i--) {{
+          const p = popups[i];
+          p.y -= 0.7;
+          p.life -= 1;
+          ctx.fillStyle = `rgba(215, 20, 28, ${{(p.life / 36).toFixed(2)}})`;
+          ctx.fillText(p.txt, p.x, p.y);
+          if (p.life <= 0) popups.splice(i, 1);
+        }}
+
+        requestAnimationFrame(loop);
+      }}
+      requestAnimationFrame(loop);
+    }})();
   </script>
 </body>
 </html>
 """
+    (root / "index.html").write_text(html, encoding="utf-8")
     (root / "preview.html").write_text(html, encoding="utf-8")
 
 u = fetch()
@@ -1251,4 +1932,4 @@ for code, dest in (("vi", out_root), ("en", out_root / "en")):
     activity(dest, loc, u)
 
 write_readmes()
-preview()
+write_interactive_page()

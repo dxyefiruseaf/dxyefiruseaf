@@ -28,6 +28,6 @@
 <p align="center"><picture><img src="profile/en/activity.svg" width="100%" alt="Commit Activity" /></picture></p>
 <p align="center"><picture><img src="profile/game.svg" width="100%" alt="Mario Auto-Runner Mini Game" /></picture></p>
 
-<p align="center"><a href="https://github.com/dxyefiruseaf"><b>GitHub</b></a> · <a href="https://www.linkedin.com/in/duy-%C4%91%E1%BA%B7ng-3b4238388/"><b>LinkedIn</b></a> · <a href="mailto:duy442212@gmail.com"><b>Email</b></a> · <a href="tel:0869058346"><b>Tel: 0869058346</b></a></p>
+<p align="center"><a href="https://dxyefiruseaf.github.io/DangTruongDuy_CV/"><b>Interactive CV</b></a> · <a href="https://github.com/dxyefiruseaf"><b>GitHub</b></a> · <a href="https://www.linkedin.com/in/duy-%C4%91%E1%BA%B7ng-3b4238388/"><b>LinkedIn</b></a> · <a href="mailto:duy442212@gmail.com"><b>Email</b></a> · <a href="tel:0869058346"><b>Tel: 0869058346</b></a></p>
 
 </div>
