@@ -980,18 +980,17 @@ def write_readmes():
         ] if url
     )
 
-    # README.md: Vietnamese CV ONLY (zero stacking/duplication) + 1-click switch to README.en.md
-    vi_bar = (
-        '<p align="center">\n'
-        '  <picture><img src="profile/btn_vi_on.svg" height="32" alt="Tiếng Việt" /></picture>\n'
-        '  &nbsp;\n'
-        '  <a href="README.en.md"><picture><img src="profile/btn_en_off.svg" height="32" alt="English" /></picture></a>\n'
-        '</p>'
-    )
+    # README.md: keep all sections untouched; English button uses in-page <details> so it NEVER navigates to /blob/main/README.en.md
     md_vi = [
         '<div align="center">',
         "",
-        vi_bar,
+        '<p align="center"><picture><img src="profile/btn_vi_on.svg" height="32" alt="Tiếng Việt" /></picture></p>',
+        '<details>',
+        '<summary><picture><img src="profile/btn_en_off.svg" height="32" alt="English" /></picture></summary>',
+        '<br/>',
+        render_cv_blocks("en"),
+        '<hr/>',
+        '</details>',
         "",
         render_cv_blocks("vi"),
         "",
