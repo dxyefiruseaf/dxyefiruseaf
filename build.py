@@ -83,11 +83,9 @@ def save_svg(dest_dir, name, w, h, body, title="", css="", defs=""):
     (dest_dir / f"{name}.svg").write_text(svg, encoding="utf-8")
 
 def lang_badges():
-    """Generate crisp VI / EN toggle button SVGs for the top of README.md & README.en.md."""
+    """Generate VI / EN toggle button SVGs for the top of README.md."""
     specs = [
         ("btn_vi_on",  "VN  Tiếng Việt ●", True),
-        ("btn_vi_off", "VN  Tiếng Việt",   False),
-        ("btn_en_on",  "EN  English ●",    True),
         ("btn_en_off", "EN  English",      False),
     ]
     for fname, label, active in specs:
@@ -967,7 +965,7 @@ def render_cv_blocks(lang_code):
     ]
     return "\n".join(blocks)
 
-def write_readmes():
+def write_readme():
     links_html = " · ".join(
         f'<a href="{e(url)}"><b>{n}</b></a>'
         for n, url in [
@@ -979,13 +977,12 @@ def write_readmes():
         ] if url
     )
 
-    # README.md: single clean 1-row language bar in <summary> (no duplicate bar, no navigation to /blob/main/)
     lang_bar_row = (
         '<picture><img src="profile/btn_vi_on.svg" height="32" alt="Tiếng Việt" /></picture>'
         ' &nbsp; '
         '<picture><img src="profile/btn_en_off.svg" height="32" alt="English" /></picture>'
     )
-    md_vi = [
+    md = [
         '<div align="center">',
         "",
         '<details>',
@@ -1002,30 +999,7 @@ def write_readmes():
         "</div>",
         "",
     ]
-    (root / "README.md").write_text("\n".join(md_vi), encoding="utf-8")
-
-    # README.en.md: English CV ONLY (zero stacking/duplication) + 1-click return to GitHub Profile (Vietnamese)
-    vi_home = f"https://github.com/{user}" if user else "README.md"
-    en_bar = (
-        '<p align="center">\n'
-        f'  <a href="{e(vi_home)}"><picture><img src="profile/btn_vi_off.svg" height="32" alt="Tiếng Việt" /></picture></a>\n'
-        '  &nbsp;\n'
-        '  <picture><img src="profile/btn_en_on.svg" height="32" alt="English" /></picture>\n'
-        '</p>'
-    )
-    md_en = [
-        '<div align="center">',
-        "",
-        en_bar,
-        "",
-        render_cv_blocks("en"),
-        "",
-        f'<p align="center">{links_html}</p>',
-        "",
-        "</div>",
-        "",
-    ]
-    (root / "README.en.md").write_text("\n".join(md_en), encoding="utf-8")
+    (root / "README.md").write_text("\n".join(md), encoding="utf-8")
 
 def write_interactive_page():
     header_vi = (out_root / "header.svg").read_text(encoding="utf-8")
@@ -1939,7 +1913,6 @@ def write_interactive_page():
 </html>
 """
     (root / "index.html").write_text(html, encoding="utf-8")
-    (root / "preview.html").write_text(html, encoding="utf-8")
 
 u = fetch()
 lang_badges()
@@ -1958,5 +1931,5 @@ for code, dest in (("vi", out_root), ("en", out_root / "en")):
     langs(dest, loc, u)
     activity(dest, loc, u)
 
-write_readmes()
+write_readme()
 write_interactive_page()
