@@ -3,7 +3,6 @@
 <details>
 <summary><picture><img src="profile/btn_vi_on.svg" height="32" alt="Tiếng Việt" /></picture> &nbsp; <picture><img src="profile/btn_en_off.svg" height="32" alt="English" /></picture></summary>
 <br/>
-<p align="center"><picture><img src="profile/btn_vi_off.svg" height="32" alt="Tiếng Việt" /></picture> &nbsp; <picture><img src="profile/btn_en_on.svg" height="32" alt="English" /></picture></p>
 <p align="center"><picture><img src="profile/en/header.svg" width="100%" alt="Đặng Trường Duy" /></picture></p>
 <p align="center"><picture><img src="profile/en/summary.svg" width="100%" alt="CV Summary" /></picture></p>
 <p align="center"><picture><img src="profile/en/experience.svg" width="100%" alt="Work Experience" /></picture></p>
