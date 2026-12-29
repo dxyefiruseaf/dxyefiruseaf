@@ -925,7 +925,7 @@ def render_cv_blocks(lang_code):
     is_vi = lang_code == "vi"
     loc = cfg[lang_code]
     prefix = "profile" if is_vi else "profile/en"
-    pages_base = f"https://{user}.github.io/DangTruongDuy_CV/"
+    pages_base = cfg.get("pages_url") or f"https://{user}.github.io/{user}/"
     lang_q = "" if is_vi else "?lang=en"
 
     def section_url(sec):
@@ -971,7 +971,7 @@ def write_readmes():
     links_html = " · ".join(
         f'<a href="{e(url)}"><b>{n}</b></a>'
         for n, url in [
-            ("Interactive CV", f"https://{user}.github.io/DangTruongDuy_CV/" if user else ""),
+            ("Interactive CV", cfg.get("pages_url") or (f"https://{user}.github.io/{user}/" if user else "")),
             ("GitHub", f"https://github.com/{user}" if user else ""),
             ("LinkedIn", cfg["linkedin"]),
             ("Email", "mailto:" + cfg["email"]),
