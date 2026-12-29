@@ -980,14 +980,24 @@ def write_readmes():
         ] if url
     )
 
-    # README.md: keep all sections untouched; English button uses in-page <details> so it NEVER navigates to /blob/main/README.en.md
+    # README.md: both language buttons on 1 row; active language is red, other is cream; never navigates to /blob/main/
+    vi_bar_row = (
+        '<picture><img src="profile/btn_vi_on.svg" height="32" alt="Tiếng Việt" /></picture>'
+        ' &nbsp; '
+        '<picture><img src="profile/btn_en_off.svg" height="32" alt="English" /></picture>'
+    )
+    en_bar_row = (
+        '<picture><img src="profile/btn_vi_off.svg" height="32" alt="Tiếng Việt" /></picture>'
+        ' &nbsp; '
+        '<picture><img src="profile/btn_en_on.svg" height="32" alt="English" /></picture>'
+    )
     md_vi = [
         '<div align="center">',
         "",
-        '<p align="center"><picture><img src="profile/btn_vi_on.svg" height="32" alt="Tiếng Việt" /></picture></p>',
         '<details>',
-        '<summary><picture><img src="profile/btn_en_off.svg" height="32" alt="English" /></picture></summary>',
+        f'<summary>{vi_bar_row}</summary>',
         '<br/>',
+        f'<p align="center">{en_bar_row}</p>',
         render_cv_blocks("en"),
         '<hr/>',
         '</details>',
